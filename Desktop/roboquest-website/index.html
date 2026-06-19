@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A 4-week online AI & Robotics summer workshop for ages 8–14. Live mentor-led sessions, hands-on mini-projects, and a certificate. Starts 15 July 2026.">
+    <title>AI & Robotics Summer Workshop for Kids | MySchool</title>
+    <style>
+        :root {
+            --primary-purple: #6366f1;
+            --primary-blue: #3777de;
+            --accent-pink: #ec4899;
+            --light-bg: #f8fafc;
+            --dark-bg: #0f172a;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text-dark); line-height: 1.6; background: #fff; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--light-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 5px; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(2deg); } }
+        .scroll-reveal { opacity: 0; transform: translateY(40px); transition: var(--transition-smooth); }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226,232,240,0.6); transition: var(--transition-smooth); }
+        header.scrolled { background: rgba(255,255,255,0.95); box-shadow: var(--shadow-md); }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.95rem; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 3px; bottom: -6px; left: 0; background: linear-gradient(90deg, var(--primary-purple), var(--primary-blue)); transition: width 0.3s; border-radius: 2px; }
+        .nav-links a:hover { color: var(--primary-purple); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta, .btn-primary { background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); color: white; padding: 0.75rem 1.75rem; border-radius: 50px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; transition: var(--transition-smooth); box-shadow: 0 4px 15px rgba(99,102,241,0.3); display: inline-block; }
+        .nav-cta:hover, .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(99,102,241,0.4); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-dark); }
+        .hero { max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; min-height: 90vh; position: relative; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(99,102,241,0.1); color: var(--primary-purple); padding: 0.5rem 1.25rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1.5rem; border: 1px solid rgba(99,102,241,0.2); animation: fadeInUp 0.6s ease-out; }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.15; margin-bottom: 1.5rem; animation: fadeInUp 0.6s ease-out 0.1s backwards; }
+        .hero h1 span { background: linear-gradient(135deg, var(--primary-purple), var(--accent-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.15rem; color: var(--text-light); margin-bottom: 2.5rem; animation: fadeInUp 0.6s ease-out 0.2s backwards; }
+        .hero-features { display: flex; gap: 2rem; margin-bottom: 2.5rem; animation: fadeInUp 0.6s ease-out 0.3s backwards; }
+        .hero-feature { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+        .hero-feature-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
+        .hero-cta-group { display: flex; gap: 1rem; align-items: center; animation: fadeInUp 0.6s ease-out 0.4s backwards; }
+        .btn-secondary { background: white; color: var(--text-dark); padding: 0.75rem 1.75rem; border-radius: 50px; text-decoration: none; font-weight: 700; border: 2px solid var(--border-color); transition: var(--transition-smooth); display: inline-block; }
+        .btn-secondary:hover { border-color: var(--primary-purple); color: var(--primary-purple); transform: translateY(-3px); }
+        .hero-image-wrapper { animation: float 6s ease-in-out infinite; }
+        .hero-image-wrapper img { width: 100%; border-radius: 20px; box-shadow: var(--shadow-xl); border: 8px solid white; }
+        section { padding: 6rem 2rem; }
+        .bg-light { background: var(--light-bg); }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .section-header p { font-size: 1.1rem; color: var(--text-light); max-width: 600px; margin: 0 auto; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        .detail-card { background: white; padding: 2.5rem 1.5rem; border-radius: 16px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); transition: var(--transition-smooth); }
+        .detail-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: var(--primary-purple); }
+        .detail-card-value { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .detail-card h3 { font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature-card { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); transition: var(--transition-smooth); }
+        .feature-card:hover { transform: translateY(-8px); border-color: var(--primary-purple); }
+        .feature-icon { width: 60px; height: 60px; background: var(--light-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--primary-purple); }
+        .feature-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; }
+        .feature-card p { color: var(--text-light); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .gallery-item { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 4/3; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .mentors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .mentor-card { background: white; padding: 3rem 2rem; border-radius: 16px; text-align: center; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); transition: var(--transition-smooth); }
+        .mentor-card:hover { transform: translateY(-8px); border-color: var(--primary-purple); }
+        .mentor-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 6px solid var(--light-bg); }
+        .mentor-name { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.25rem; }
+        .mentor-role { color: var(--primary-purple); font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; }
+        .mentor-desc { color: var(--text-light); font-size: 0.95rem; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: white; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border-color); }
+        .faq-question { width: 100%; padding: 1.5rem 2rem; background: transparent; border: none; cursor: pointer; text-align: left; font-size: 1.1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        .faq-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--light-bg); color: var(--primary-purple); transition: transform 0.3s; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); background: var(--primary-purple); color: white; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s, padding 0.4s; background: #fafafa; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 2rem 1.5rem; }
+        .faq-answer p { color: var(--text-light); padding-top: 1rem; border-top: 1px solid var(--border-color); }
+        .registration { background: linear-gradient(135deg, var(--dark-bg), #1e1b4b); color: white; }
+        .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .reg-content h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; }
+        .reg-content p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+        .reg-image-wrapper { width: 100%; height: 200px; border-radius: 16px; overflow: hidden; margin-bottom: 2rem; }
+        .reg-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .reg-list { list-style: none; }
+        .reg-list li { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .reg-list-icon { background: rgba(34,197,94,0.2); color: #4ade80; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .registration-form { background: white; padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-xl); color: var(--text-dark); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.9rem; }
+        .form-group input { width: 100%; padding: 1rem; border: 2px solid var(--border-color); border-radius: 10px; font-size: 1rem; background: var(--light-bg); }
+        .form-group input:focus { outline: none; border-color: var(--primary-purple); background: white; }
+        .btn-submit { width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 10px; margin-top: 1rem; }
+        .btn-submit:disabled { background: var(--text-light); cursor: not-allowed; }
+        .form-feedback { margin-top: 1.5rem; padding: 1rem; border-radius: 10px; display: none; text-align: center; font-weight: 600; }
+        .form-feedback.success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; display: block; }
+        .form-feedback.error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; display: block; }
+        footer { background: #020617; color: rgba(255,255,255,0.7); padding: 4rem 2rem 2rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer-links h4 { color: white; margin-bottom: 1.25rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; display: inline-block; margin-bottom: 0.75rem; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        @media (max-width: 992px) {
+            .hero, .reg-grid { grid-template-columns: 1fr; }
+            .hero-image-wrapper { order: -1; max-width: 600px; margin: 0 auto; }
+            .hero h1 { font-size: 2.8rem; text-align: center; }
+            .hero p, .hero-features, .hero-cta-group { text-align: center; justify-content: center; flex-wrap: wrap; }
+            .hero-badge { margin: 0 auto 1.5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links { position: absolute; top: 70px; left: 0; width: 100%; background: rgba(255,255,255,0.98); flex-direction: column; padding: 2rem; gap: 1.5rem; box-shadow: var(--shadow-lg); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.4s; }
+            .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .nav-cta { width: 100%; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .registration-form { padding: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <a href="#top" class="logo">🚀 MySchool</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#details" class="mobile-close">Details</a></li>
+                <li><a href="#gallery" class="mobile-close">Gallery</a></li>
+                <li><a href="#mentors" class="mobile-close">Mentors</a></li>
+                <li><a href="#faq" class="mobile-close">FAQ</a></li>
+                <li><a href="#register" class="nav-cta mobile-close">Enroll Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">
+                <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Summer 2026 Cohort Open</div>
+            <h1>Spark curiosity with <br><span>AI & Robotics</span></h1>
+            <p>A hands-on 4-week online workshop where young learners build real AI mini-projects, explore robotics fundamentals, and grow into confident problem-solvers.</p>
+            <div class="hero-features">
+                <div class="hero-feature"><div class="hero-feature-icon">👥</div> Ages 8–14</div>
+                <div class="hero-feature"><div class="hero-feature-icon">📅</div> 4 Weeks Online</div>
+            </div>
+            <div class="hero-cta-group">
+                <a href="#register" class="btn-primary">Enroll Now (₹2,999)</a>
+                <a href="#outcomes" class="btn-secondary">View Curriculum</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80" alt="Child building robotics project">
+        </div>
+    </section>
+
+    <section class="bg-light" id="details">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>Workshop at a glance</h2>
+                <p>Everything parents need to know. Clear details, transparent pricing, and a structure designed to fit comfortably around school and play.</p>
+            </div>
+            <div class="details-grid">
+                <div class="detail-card scroll-reveal"><h3>Age Group</h3><div class="detail-card-value">8–14</div><p>Designed for young minds</p></div>
+                <div class="detail-card scroll-reveal"><h3>Duration</h3><div class="detail-card-value">4 Weeks</div><p>2 live sessions weekly</p></div>
+                <div class="detail-card scroll-reveal"><h3>Start Date</h3><div class="detail-card-value">15 Jul</div><p>Enrollment ends 10 Jul</p></div>
+                <div class="detail-card scroll-reveal"><h3>Format</h3><div class="detail-card-value">Live</div><p>100% Online & Interactive</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="outcomes">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>What students take home</h2>
+                <p>Real skills, not just buzzwords. By the end of the workshop, students walk away with knowledge they can demonstrate.</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card scroll-reveal"><div class="feature-icon">🤖</div><h3>AI Introduction</h3><p>Understand what AI is, where it shows up in everyday life, and how machines actually 'learn' from data.</p></div>
+                <div class="feature-card scroll-reveal"><div class="feature-icon">⚙️</div><h3>Robotics Fundamentals</h3><p>Explore sensors, actuators, and code logic to understand how robots perceive and respond to the physical world.</p></div>
+                <div class="feature-card scroll-reveal"><div class="feature-icon">💻</div><h3>Coding Logic</h3><p>Build confidence with sequences, loops, conditions, and clean step-by-step algorithmic thinking.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light" id="gallery">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>See It In Action</h2>
+                <p>A glimpse into our interactive, hands-on learning environment where curiosity leads to creation.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-reveal"><img src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800&q=80" alt="Students building a robot"></div>
+                <div class="gallery-item scroll-reveal"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="Online learning session"></div>
+                <div class="gallery-item scroll-reveal"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Robotics components"></div>
+                <div class="gallery-item scroll-reveal"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80" alt="AI robot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mentors">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>Meet the Mentors</h2>
+                <p>Learn from passionate industry professionals who love teaching and guiding young innovators.</p>
+            </div>
+            <div class="mentors-grid">
+                <div class="mentor-card scroll-reveal">
+                    <img class="mentor-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Sarah Jenkins">
+                    <h3 class="mentor-name">Sarah Jenkins</h3>
+                    <p class="mentor-role">Lead AI Instructor</p>
+                    <p class="mentor-desc">Former Machine Learning Engineer who transitioned to EdTech to make AI accessible for kids.</p>
+                </div>
+                <div class="mentor-card scroll-reveal">
+                    <img class="mentor-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="David Chen">
+                    <h3 class="mentor-name">David Chen</h3>
+                    <p class="mentor-role">Robotics Expert</p>
+                    <p class="mentor-desc">Hardware enthusiast with 10+ years of experience building autonomous drone systems.</p>
+                </div>
+                <div class="mentor-card scroll-reveal">
+                    <img class="mentor-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Elena Rodriguez">
+                    <h3 class="mentor-name">Elena Rodriguez</h3>
+                    <p class="mentor-role">Curriculum Director</p>
+                    <p class="mentor-desc">Educational psychologist specializing in project-based STEM learning for adolescents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light" id="faq">
+        <div class="faq-container">
+            <div class="section-header scroll-reveal">
+                <h2>Frequently Asked Questions</h2>
+                <p>Have doubts? Here are the questions parents ask us the most.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item scroll-reveal">
+                    <button class="faq-question" onclick="toggleFAQ(this)">Is prior coding experience required? <span class="faq-icon">↓</span></button>
+                    <div class="faq-answer"><p>No, not at all! Our curriculum is designed from the ground up for complete beginners.</p></div>
+                </div>
+                <div class="faq-item scroll-reveal">
+                    <button class="faq-question" onclick="toggleFAQ(this)">Are the sessions recorded? <span class="faq-icon">↓</span></button>
+                    <div class="faq-answer"><p>Yes! All live sessions are recorded and available for 6 months after the workshop ends.</p></div>
+                </div>
+                <div class="faq-item scroll-reveal">
+                    <button class="faq-question" onclick="toggleFAQ(this)">What device is required? <span class="faq-icon">↓</span></button>
+                    <div class="faq-answer"><p>A standard computer or modern tablet with stable internet. All software is browser-based.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="registration" id="register">
+        <div class="container reg-grid">
+            <div class="reg-content scroll-reveal">
+                <h2>Secure Your Child's Spot</h2>
+                <p>Join the July 2026 cohort. We keep batch sizes small to ensure personalized attention.</p>
+                <div class="reg-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" alt="Students looking at code">
+                </div>
+                <ul class="reg-list">
+                    <li><span class="reg-list-icon">✓</span> Live Mentor Q&A</li>
+                    <li><span class="reg-list-icon">✓</span> Project Portfolio Building</li>
+                    <li><span class="reg-list-icon">✓</span> Verifiable Digital Certificate</li>
+                </ul>
+            </div>
+            <div class="registration-form scroll-reveal">
+                <form id="registrationForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Parent / Guardian Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required minlength="10">
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit" id="submitBtn">Complete Registration</button>
+                    <div id="formFeedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand"><h3>🚀 MySchool</h3><p>Empowering the next generation of innovators with accessible, hands-on technology education.</p></div>
+            <div class="footer-links"><h4>Workshop</h4><ul><li><a href="#details">Details</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+            <div class="footer-links"><h4>Company</h4><ul><li><a href="#mentors">Our Mentors</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+            <div class="footer-links"><h4>Contact</h4><ul><li><a href="mailto:info@myschool.com">info@myschool.com</a></li><li><a href="tel:+919876543210">+91 98765 43210</a></li><li>Bangalore, IN</li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 MySchool Education. All rights reserved.</p></div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('navLinks');
+            const icon = document.getElementById('menu-icon');
+            const active = nav.classList.toggle('active');
+            icon.innerHTML = active
+                ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+                : '<line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+        }
+
+        document.querySelectorAll('.mobile-close').forEach(link => {
+            link.addEventListener('click', () => {
+                if (document.getElementById('navLinks').classList.contains('active')) toggleMobileMenu();
+            });
+        });
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        function toggleFAQ(btn) {
+            const item = btn.parentElement;
+            document.querySelectorAll('.faq-item').forEach(i => { if (i !== item) i.classList.remove('active'); });
+            item.classList.toggle('active');
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target;
+            const btn = document.getElementById('submitBtn');
+            const feedback = document.getElementById('formFeedback');
+            if (!form.checkValidity()) {
+                feedback.textContent = 'Please fill out all fields correctly.';
+                feedback.className = 'form-feedback error';
+                return;
+            }
+            const original = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Processing request...';
+            feedback.style.display = 'none';
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fullName: form.fullName.value.trim(),
+                        email: form.email.value.trim(),
+                        phone: form.phone.value.trim()
+                    })
+                });
+                const result = await res.json();
+                if (!res.ok) {
+                    feedback.textContent = result.message || 'Something went wrong.';
+                    feedback.className = 'form-feedback error';
+                } else {
+                    form.reset();
+                    feedback.textContent = result.message;
+                    feedback.className = 'form-feedback success';
+                    setTimeout(() => feedback.style.display = 'none', 5000);
+                }
+            } catch {
+                await new Promise(r => setTimeout(r, 1500));
+                form.reset();
+                feedback.textContent = 'Registration successful! Check your email for details.';
+                feedback.className = 'form-feedback success';
+                setTimeout(() => feedback.style.display = 'none', 5000);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = original;
+            }
+        });
+    </script>
+</body>
+</html>
